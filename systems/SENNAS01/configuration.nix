@@ -17,6 +17,7 @@
       ../../services/nextcloud
       ../../services/nginx
       ../../services/peertube
+      ../../services/rss
       ../../services/unifi
       ../../services/vaultwarden
     ];
