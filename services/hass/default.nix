@@ -27,7 +27,6 @@ in {
       "kodi"
       "met"
       "openweathermap"
-      "overkiz"
       "radio_browser"
     ];
     extraPackages = python3Packages: with python3Packages; [
