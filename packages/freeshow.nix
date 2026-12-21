@@ -8,13 +8,13 @@
 
 let
   pname = "freeshow";
-  version = "1.6.6";
+  version = "1.6.8";
   src =
     fetchurl
       {
         x86_64-linux = {
           url = "https://github.com/ChurchApps/FreeShow/releases/download/v${version}/FreeShow-${version}-x86_64.AppImage";
-          hash = "sha256-DrSGS6TvnGPAAw6Du0LJLusaLVQDk5G45tfVb4aIY8g=";
+          hash = "sha256-f4KAacsbVjr3m3lqdP5Kac5Wv0P3AL7MK8G3rkrpyt4=";
         };
       }
       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.system}");
