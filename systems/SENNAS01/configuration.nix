@@ -10,7 +10,7 @@
       ../../services/adguardhome
       ../../services/hass
       #../../services/k3s
-      ../../services/kresus
+      #../../services/kresus
       ../../services/mail
       ../../services/matrix
       ../../services/monitoring
@@ -65,7 +65,7 @@
 
   services.postgresql = {
     enable = true;
-    package = pkgs.postgresql_14;
+    package = pkgs.postgresql_18;
   };
 
   services.nfs.server = {
@@ -86,10 +86,15 @@
   #    paths = [
   #      "/var/certs"
   #      "/var/dkim"
-  #      "/var/lib/gitea"
+  #      "/mnt/secrets"
   #      "/var/lib/grafana"
   #      "/var/lib/matrix-synapse"
+  #      "/var/lib/mautrix-whatsapp"
+  #      "/var/lib/mautrix-signal"
+  #      "/var/lib/mautrix-gmessages"
   #      "/var/lib/nextcloud/"
+  #      "/var/lib/homeassistant/"
+  #      "/var/lib/vaultwarden/"
   #      "/var/lib/.zfs/snapshot/borgsnap/postgresql"
   #      "/var/sieve"
   #      "/var/vmail"
