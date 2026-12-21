@@ -1,17 +1,19 @@
 { pkgs, config, lib, ... }:
 
 {
+  imports = [
+    ./unbound.nix
+  ];
+
   services.kresd.enable = lib.mkForce false;
   services.adguardhome = {
     enable = true;
+    host = "127.0.0.1";
     port = 10003;
     settings = {
-      http = {
-        address = "127.0.0.1:10003";
-      };
       dns = {
         bind_hosts = [
-          "0.0.0.0"
+          "172.16.1.3"
         ];
         blocked_services = {
           ids = [
