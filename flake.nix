@@ -1,20 +1,14 @@
 {
   inputs = {
-    nixpkgs.url = "flake:nixpkgs/nixos-26.05";
+    nixpkgs.url = "flake:nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "flake:nixpkgs/nixos-unstable";
     simple-nixos-mailserver = {
-      url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
-      inputs = {
-        nixpkgs.follows = "nixpkgs-unstable";
-        nixpkgs-26_05.follows = "nixpkgs";
-      };
+      url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs = {
-        nixpkgs.follows = "nixpkgs-unstable";
-        nixpkgs-26_05.follows = "nixpkgs";
-      };
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     logos-nix = {
       url = "github:s4myz/logos-nix";
@@ -118,7 +112,7 @@
       };
       modules = [
         nixpkgs.nixosModules.notDetected
-        simple-nixos-mailserver.nixosModule
+        simple-nixos-mailserver.nixosModules.default
         {
           nixpkgs.config = {
             permittedInsecurePackages = [ "olm-3.2.16" ];

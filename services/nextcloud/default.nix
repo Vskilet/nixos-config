@@ -15,7 +15,6 @@
       dbtype = "pgsql";
       dbuser = "nextcloud";
       dbpassFile = "/mnt/secrets/nextcloud_config_dbpassFile";
-      adminpassFile = "/mnt/secrets/nextcloud_config_adminpassFile";
     };
     settings = {
       preview_max_filesize_image = "-1";
