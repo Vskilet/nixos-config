@@ -8,9 +8,8 @@
   services.kresd.enable = lib.mkForce false;
   services.adguardhome = {
     enable = true;
-    host = "127.0.0.1";
-    port = 10003;
     settings = {
+      http.address = "127.0.0.1:10003";
       dns = {
         bind_hosts = [
           "172.16.1.3"
