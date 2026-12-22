@@ -8,6 +8,7 @@ with lib;
     fqdn = "mail.sene.ovh";
     domains = [ "sene.ovh" "stech.ovh" ];
     messageSizeLimit = 26214400;
+    virusScanning = false;
 
     # A list of all login accounts. To create the password hashes, use
     # mkpasswd -m sha-512 "super secret password"
@@ -60,31 +61,25 @@ with lib;
 
     };
 
-    # Certificate setup
-    x509.useACMEHost = config.mailserver.fqdn;
-
-    # Enable IMAP and POP3
-    enableImap = false;
-    enablePop3 = false;
-    enableImapSsl = true;
-    enablePop3Ssl = false;
-    #enableSubmission = false;
-    enableSubmissionSsl = true;
-
-    # Enable the ManageSieve protocol
-    enableManageSieve = false;
+    listeners = {
+      imap.enable = false;
+      imaps.enable = true;
+      pop3.enable = false;
+      pop3s.enable = false;
+      submission.enable = false;
+      submissions.enable = true;
+      manageSieve.enable = false;
+    };
 
     stateVersion = 5;
-    virusScanning = false;
+
+    # Certificate setup
+    x509.useACMEHost = config.mailserver.fqdn;
   };
 
-  services.nginx.virtualHosts = {
-    ${config.mailserver.fqdn} = {
-      enableACME = true;
-      forceSSL = true;
-      serverAliases = config.mailserver.domains;
-      serverName = config.mailserver.fqdn;
-    };
+  services.nginx.virtualHosts.${config.mailserver.fqdn} = {
+    enableACME = true;
+    forceSSL = true;
   };
 }
 
