@@ -8,7 +8,7 @@
     enable = true;
     hostName = "cloud.sene.ovh";
     https = true;
-    package = pkgs.nextcloud34;
+    package = pkgs.nextcloud35;
     autoUpdateApps.enable = true;
     configureRedis = true;
     config = {
@@ -16,7 +16,16 @@
       dbuser = "nextcloud";
       dbpassFile = "/mnt/secrets/nextcloud_config_dbpassFile";
     };
+#    notify_push.enable = true;
     settings = {
+      mail_smtpmode = "smtp";
+      mail_smtphost = "mail.sene.ovh";
+      mail_smtpport = 465;
+      mail_smtpsecure = "ssl";
+      mail_from_address = "nextcloud";
+      mail_domain = "sene.ovh";
+      mail_smtpauth = true;
+      mail_smtpname = "nextcloud@sene.ovh";
       preview_max_filesize_image = "-1";
       preview_max_memory = "1024";
       preview_ffmpeg_path = "${pkgs.ffmpeg}/bin/ffmpeg";
